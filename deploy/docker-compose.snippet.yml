@@ -1,0 +1,50 @@
+# Фрагмент docker-compose.yml для сервиса neutrino2 (fermion-neutrino2:latest, 0.3.42).
+# Замени REPO_PATH и HOST_CACHE_PATH; не коммить ключи и пользовательские логи.
+services:
+  neutrino2:
+    image: fermion-neutrino2:latest
+    container_name: neutrino2
+    restart: unless-stopped
+    ports:
+      - "8363:8000"
+    volumes:
+      - /dataswap/fermion-models:/models
+      - REPO_PATH/fermion/_neutrino2/batch_prefix_cache.py:/opt/fermion/lib/python3.12/site-packages/fermion/_neutrino2/batch_prefix_cache.py:ro
+      - REPO_PATH/fermion/_neutrino2/eviction_policies.py:/opt/fermion/lib/python3.12/site-packages/fermion/_neutrino2/eviction_policies.py:ro
+      - REPO_PATH/fermion/_neutrino2/real_views_codec.py:/opt/fermion/lib/python3.12/site-packages/fermion/_neutrino2/real_views_codec.py:ro
+      # server.py: либо смонтировать пропатченную копию, либо применить
+      # patches/server_prefix_cache.diff через scripts/install.sh внутри образа
+      - HOST_CACHE_PATH:/var/cache/neutrino2-prefix
+    environment:
+      - FERMION_MODEL_DIR=/models
+      - FERMION_BATCH_PREFIX_CACHE=1
+      - FERMION_BATCH_PREFIX_CODEC=fermion._neutrino2.real_views_codec:RealViewsCodec
+      - FERMION_BATCH_RAM_POLICY=prefix_lru
+      - FERMION_BATCH_RAM_CACHE_GB=12
+      - FERMION_CONV_SPILL_GB=32
+      - FERMION_CONV_CACHE_MAX_TOKENS=131072
+      - FERMION_BATCH_PREFIX_STORE_MIN_ADVANCE=1024
+      - FERMION_BATCH_PREFIX_SUPERSEDE=1
+      - COLLIDER_PREFIX_CACHE_DIR=/var/cache/neutrino2-prefix
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["2"]   # подставить свой GPU
+              capabilities: [gpu]
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    shm_size: 2gb
+    stop_grace_period: 2m
+    command:
+      - serve
+      - neutrino-2
+      - --parallel
+      - "6"
+      - --temperature
+      - "0.2"
+      - --ctx
+      - 131k
+      - --host
+      - 0.0.0.0

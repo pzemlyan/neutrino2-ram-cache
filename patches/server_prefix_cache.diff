@@ -1,0 +1,16 @@
+--- a/fermion/_neutrino2/server.py
++++ b/fermion/_neutrino2/server.py
+@@ -2245,7 +2245,12 @@
+         apply_batch_spec_policy()
+         from ._gpu._batch import GpuRuntimePool
+         try:
+-            rt = GpuRuntimePool(model_p, TOKENIZER_DIR, max_seq=max_seq, slots=int(par or 0), keep_free=float(kept_free), **rt_kw)
++            if os.environ.get("FERMION_BATCH_PREFIX_CACHE", "").strip().lower() in ("1", "true", "yes"):
++                from .batch_prefix_cache import CachedGpuRuntimePool
++                _pool_cls = CachedGpuRuntimePool
++            else:
++                _pool_cls = GpuRuntimePool
++            rt = _pool_cls(model_p, TOKENIZER_DIR, max_seq=max_seq, slots=int(par or 0), keep_free=float(kept_free), **rt_kw)
+         except (SystemExit, KeyboardInterrupt):
+             raise
+         except Exception as exc:

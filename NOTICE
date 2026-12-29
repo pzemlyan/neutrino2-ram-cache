@@ -1,0 +1,47 @@
+Neutrino-2 host-RAM / disk prefix cache patch
+Copyright 2026 RFX-8440 / Dept180 contributors
+
+This repository contains an independent, additive Python patch for the
+`fermion-research` 0.3.42 Neutrino-2 batch serving runtime (`--parallel > 1`).
+
+Our original code (all files in `fermion/_neutrino2/`, `patches/`, `scripts/`,
+`deploy/`, `tests/`, and the documentation) is licensed under the
+Apache License, Version 2.0 (see LICENSE).
+
+Modifications to upstream code
+-----------------------------
+`patches/server_prefix_cache.diff` modifies `fermion/_neutrino2/server.py`
+from `fermion-research` 0.3.42 (Apache-2.0, Copyright 2026 Fermion Research).
+The change adds an 11-line feature-gated selection of `CachedGpuRuntimePool`
+when `FERMION_BATCH_PREFIX_CACHE=1`; upstream `server.py` is not redistributed
+in this repository.
+
+Upstream and third-party components (NOT included in this repository)
+--------------------------------------------------------------------
+- `fermion-research` 0.3.42 CLI and Neutrino serving runtime:
+  Copyright 2026 Fermion Research, Inc., Apache License 2.0.
+- Neutrino-2 model weights, speculative decoding head, tokenizers, and the
+  compiled libraries `libneutrino2_gpu.so`, `_batch.so`, `_cuda_rt`:
+  Copyright 2026 Fermion Research, Inc., **Fermion Community License 1.1**
+  (full text in `third_party/LICENSE-NEUTRINO-2.md`, attribution in
+  `third_party/NOTICE-NEUTRINO-2.txt`). This project calls the existing
+  exported C/Python APIs of that runtime and does not bundle, relicense,
+  modify, or redistribute those Materials. Ring/attention geometry constants
+  used by the codec are interface observations of the installed runtime,
+  not copies of Fermion source code.
+
+Attribution and use obligations when running this patch
+-------------------------------------------------------
+Users of this patch together with Neutrino-2 Materials remain bound by the
+Fermion Community License 1.1, including:
+- "Powered by Neutrino, Fermion Research" display in products/services;
+- naming the model and Fermion Research in publications reporting results;
+- the free-use eligibility / registration / commercial-license terms of FCL 1.1;
+- the prohibition on using the Materials, Derivatives, outputs, or internal
+  activations to train, distil, or improve a language model that is not itself
+  a Derivative under FCL 1.1.
+
+"Neutrino", "Phonon" and "Fermion Research" are trademarks of Fermion Research.
+No trademark rights are granted by this repository's Apache-2.0 license.
+
+See docs/LICENSE_NOTES.md for the full licensing rationale.
