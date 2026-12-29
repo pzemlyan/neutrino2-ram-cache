@@ -1,6 +1,13 @@
 Neutrino-2 host-RAM / disk prefix cache patch
 Copyright 2026 RFX-8440 / Dept180 contributors
 
+Authorship: the idea, task statement and production approval are by
+Peter Zemlyanukha (pzemlyan). Everything else in this repository —
+implementation, tests, documentation, licensing analysis and repository
+preparation — was produced by an AI agent (OpenCode, Glimmer; with
+Neutrino-2 subagent delegation). No source code or documentation was
+written manually by a human. See AI_ATTRIBUTION.md.
+
 This repository contains an independent, additive Python patch for the
 `fermion-research` 0.3.42 Neutrino-2 batch serving runtime (`--parallel > 1`).
 

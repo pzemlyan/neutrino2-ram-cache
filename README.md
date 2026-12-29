@@ -103,6 +103,14 @@ since 2026-12-28. Bit-exact warm-vs-cold output verified on 3.3K / 8K / 32K /
   falls back to a cold prefill cleanly (`restore_failures` counter).
 - Does **not** change any closed `.so` or model weights.
 
+## Авторство / AI attribution
+
+Идея и допуск к продакшену — **Peter Zemlyanukha (`pzemlyan`)**. **Всё остальное
+(код, тесты, документация, лицензионный анализ, подготовка репозиториев)
+выполнено AI-агентом** OpenCode (Glimmer) с делегированием части задач
+субагенту Neutrino-2; человек не писал код вручную. Подробно —
+[`AI_ATTRIBUTION.md`](AI_ATTRIBUTION.md).
+
 ## License
 
 **Apache-2.0** for our original code, patch and documentation (see `LICENSE`,
